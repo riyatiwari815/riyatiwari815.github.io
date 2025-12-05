@@ -1,0 +1,384 @@
+<!DOCTYPE >
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riya Tiwari | SMM & Creative Strategist</title>
+    <meta name="description" content="Riya Tiwari - Expert Social Media Manager & Creative Strategist.">
+
+    <!-- Tailwind CSS & Inter Font -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* Define the core pastel palette */
+        :root {
+            --p: #F7E8E1; /* Peach/Light BG */
+            --c: #FDF8F5; /* Cream/White BG */
+            --r: #EBD7CF; /* Rose/Border */
+            --n: #C9A89E; /* Nude/Accent */
+            --b: #8A6553; /* Brown/Text */
+        }
+        .bg-p { background-color: var(--p); }
+        .bg-c { background-color: var(--c); }
+        .bg-r { background-color: var(--r); }
+        .text-n { color: var(--n); }
+        .text-b { color: var(--b); }
+        .border-r { border-color: var(--r); }
+        
+        /* Utility styles */
+        .shadow-b:hover { box-shadow: 0 10px 15px -3px rgba(138, 101, 83, 0.2); }
+        
+        /* Removed ::after content "RIYA TIWARI" and adjusted padding */
+        .polaroid { 
+            background: white; 
+            padding: 1rem 1rem 1.5rem 1rem; /* Reduced bottom padding */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+            position: relative; 
+        }
+        .wave-bg { background: linear-gradient(180deg, var(--c) 0%, var(--p) 100%); }
+
+        /* Animation */
+        .fade { opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .6s; }
+        .fade.visible { opacity: 1; transform: translateY(0); }
+
+        /* Modal */
+        .modal { @apply fixed inset-0 z-50 flex items-center justify-center p-4 transition-opacity duration-300 invisible opacity-0; background-color: rgba(0, 0, 0, 0.7); }
+        .modal.open { @apply visible opacity-100; }
+        .modal-content { @apply bg-c rounded-xl p-8 max-w-xl w-full max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300; }
+        .modal.open .modal-content { transform: scale(1); }
+        .placeholder { @apply h-24 w-full flex items-center justify-center bg-p text-n font-semibold rounded-lg border-2 border-dashed border-n/50; }
+    </style>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }
+    </script>
+</head>
+
+<body class="bg-c text-b leading-relaxed scroll-smooth font-sans">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-30 bg-c/90 backdrop-blur-sm shadow-sm py-3">
+        <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+            <div class="text-xl font-extrabold text-b tracking-wider">Riya <span class="text-n">Tiwari</span></div>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#hero" class="hover:text-n">Home</a>
+                <a href="#about" class="hover:text-n">About</a>
+                <a href="#services" class="hover:text-n">Services</a>
+                <!-- RESTORED: Work link -->
+                <a href="#work" class="hover:text-n">Work</a>
+                <a href="#contact" class="hover:text-n">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="wave-bg pt-16 pb-20 min-h-[70vh]">
+            <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center fade">
+                <div class="md:order-2">
+                    <h1 class="text-4xl sm:text-5xl font-black mb-4 leading-tight">
+                        Social Media Manager & Creative Strategist
+                    </h1>
+                    <p class="text-lg text-b/80 mb-6 max-w-sm">
+                        I craft aesthetic, data-driven content strategies that turn scroll-stoppers into loyal customers.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#contact" class="px-5 py-2 font-semibold rounded-full bg-b text-c hover:bg-n transition">Work With Me</a>
+                        <button class="px-5 py-2 font-semibold rounded-full border-2 border-b text-b hover:bg-b hover:text-c transition" data-modal-type="resume" onclick="openDynamicModal(this)">Resume</button>
+                    </div>
+                    <button class="mt-4 text-n underline hover:text-b transition text-sm" data-modal-type="gallery" onclick="openDynamicModal(this)">Open Gallery ✨</button>
+                </div>
+                <div class="md:order-1 flex justify-center">
+                    <div class="polaroid max-w-xs w-full shadow-lg transition hover:scale-[1.02] shadow-b">
+                        <img src="https://placehold.co/300x380/EBD7CF/8A6553?text=Riya" alt="Riya Tiwari profile picture" class="rounded-lg w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT & RESULTS -->
+        <section id="about" class="bg-c py-16">
+            <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-8 items-start fade">
+                <div class="md:col-span-1">
+                    <h2 class="text-3xl font-extrabold mb-3 border-b-2 border-r pb-1 inline-block">My Impact</h2>
+                    <p class="text-n text-md">Aesthetic meets performance.</p>
+                </div>
+                <div class="md:col-span-2">
+                    <p class="text-lg mb-4">
+                        Over 5 years in digital storytelling, I've specialized in conversion-focused Instagram Reels and data-backed Meta Ads for lifestyle brands. Key achievement: 350% average engagement rate increase across client accounts.
+                    </p>
+                    <div class="grid grid-cols-3 gap-4 text-center mt-6">
+                        <div class="bg-p p-4 rounded-lg shadow-md border-2 border-r"><p class="text-3xl font-black text-b">80+</p><p class="text-n text-sm">Clients</p></div>
+                        <div class="bg-p p-4 rounded-lg shadow-md border-2 border-r"><p class="text-3xl font-black text-b">350%</p><p class="text-n text-sm">Eng. Growth</p></div>
+                        <div class="bg-p p-4 rounded-lg shadow-md border-2 border-r"><p class="text-3xl font-black text-b">4.8x</p><p class="text-n text-sm">Avg. ROAS</p></div>
+                    </div>
+                    <button class="mt-6 text-n underline hover:text-b transition text-sm" data-modal-type="analytics" onclick="openDynamicModal(this)">View Analytics Proof</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SERVICES SECTION -->
+        <section id="services" class="bg-p py-16">
+            <div class="max-w-6xl mx-auto px-4 fade">
+                <h2 class="text-3xl font-extrabold text-center mb-10">Signature Services</h2>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Service Card 1 -->
+                    <div class="bg-c p-6 rounded-xl shadow-lg border-2 border-r hover:shadow-b transition transform hover:-translate-y-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-camera text-n mb-3"><path d="M6 3A3 3 0 0 0 3 6v12a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3h-2.586a1 1 0 0 1-.707-.293l-1.414-1.414A1 1 0 0 0 12.586 1H9.414a1 1 0 0 0-.707.293L7.121 4.586a1 1 0 0 1-.707.293H6Z"/><circle cx="12" cy="13" r="3"/></svg>
+                        <h3 class="text-xl font-bold mb-2">Content Creation</h3>
+                        <p class="text-gray-600 mb-3 text-sm">High-fidelity graphics, reels, and story content that stops the scroll.</p>
+                        <button class="text-n font-medium hover:text-b underline text-xs" data-modal-type="content_samples" onclick="openDynamicModal(this)">View Samples</button>
+                    </div>
+                    <!-- Service Card 2 -->
+                    <div class="bg-c p-6 rounded-xl shadow-lg border-2 border-r hover:shadow-b transition transform hover:-translate-y-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users text-n mb-3"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <h3 class="text-xl font-bold mb-2">Social Management</h3>
+                        <p class="text-gray-600 mb-3 text-sm">Full-cycle community engagement and performance reporting.</p>
+                        <button class="text-n font-medium hover:text-b underline text-xs" data-modal-type="management_case" onclick="openDynamicModal(this)">View Case Study</button>
+                    </div>
+                    <!-- Service Card 3 -->
+                    <div class="bg-c p-6 rounded-xl shadow-lg border-2 border-r hover:shadow-b transition transform hover:-translate-y-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bar-chart-3 text-n mb-3"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                        <h3 class="text-xl font-bold mb-2">Ads & Performance</h3>
+                        <p class="text-gray-600 mb-3 text-sm">Optimizing Meta Ads (Facebook/Instagram) for best ROAS.</p>
+                        <button class="text-n font-medium hover:text-b underline text-xs" data-modal-type="ads_proof" onclick="openDynamicModal(this)">View Metrics</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. WORK PORTFOLIO & TESTIMONIALS (RESTORED SECTION) -->
+        <section id="work" class="bg-c py-16">
+            <div class="max-w-6xl mx-auto px-4 fade">
+                <h2 class="text-3xl font-extrabold text-center mb-10">Featured Work & Feedback</h2>
+
+                <!-- Portfolio Grid -->
+                <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+                    <div class="polaroid p-3 cursor-pointer hover:shadow-b transition hover:scale-[1.03]" data-modal-type="brand_lipka" onclick="openDynamicModal(this)">
+                        <!-- Updated placeholder image text and alt text -->
+                        <img src="https://placehold.co/200x200/FDF8F5/8A6553?text=LIPKA+HOMES" alt="Portfolio work for LIPKA HOMES" class="w-full h-auto rounded-lg mb-2">
+                        <!-- Added descriptive text below the image for consistency -->
+                        <p class="text-center text-b font-semibold mt-1 text-sm">LIPKA HOMES</p>
+                    </div>
+                    <div class="polaroid p-3 cursor-pointer hover:shadow-b transition hover:scale-[1.03]" data-modal-type="brand_revo" onclick="openDynamicModal(this)">
+                        <img src="https://placehold.co/200x200/FDF8F5/8A6553?text=REVO" alt="Portfolio work for Revo Interiors" class="w-full h-auto rounded-lg mb-2">
+                        <p class="text-center text-b font-semibold mt-1 text-sm">Revo Interiors</p>
+                    </div>
+                    <div class="polaroid p-3 cursor-pointer hover:shadow-b transition hover:scale-[1.03]" data-modal-type="brand_faura" onclick="openDynamicModal(this)">
+                        <img src="https://placehold.co/200x200/FDF8F5/8A6553?text=FAURA" alt="Portfolio work for Faura Kids" class="w-full h-auto rounded-lg mb-2">
+                        <p class="text-center text-b font-semibold mt-1 text-sm">Faura Kids</p>
+                    </div>
+                    <div class="polaroid p-3 cursor-pointer hover:shadow-b transition hover:scale-[1.03]" data-modal-type="brand_cvis" onclick="openDynamicModal(this)">
+                        <img src="https://placehold.co/200x200/FDF8F5/8A6553?text=CVIS" alt="Portfolio work for CVIS" class="w-full h-auto rounded-lg mb-2">
+                        <p class="text-center text-b font-semibold mt-1 text-sm">CVIS</p>
+                    </div>
+                </div>
+
+                <!-- Testimonial -->
+                <div class="bg-p p-8 rounded-xl shadow-2xl relative max-w-3xl mx-auto border-2 border-r">
+                    <p class="text-xl italic font-medium text-b mb-4">
+                        "Riya completely transformed our Instagram aesthetic. Her strategy for Reels immediately doubled our weekly leads. The best Social Media Manager we have worked with, hands down!"
+                    </p>
+                    <div class="flex items-center justify-end">
+                        <p class="font-bold text-n">- Kavita S., CEO of Faura Kids</p>
+                    </div>
+                    <div class="text-center mt-6">
+                        <button class="px-5 py-2 font-semibold rounded-full bg-b text-c hover:bg-n transition text-sm" data-modal-type="testimonials" onclick="openDynamicModal(this)">View Testimonial Screenshots</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 5. CONTACT SECTION -->
+        <section id="contact" class="bg-p py-16">
+            <div class="max-w-6xl mx-auto px-4 fade">
+                <h2 class="text-3xl font-extrabold text-center mb-10">Let's Connect</h2>
+                <div class="max-w-md mx-auto bg-c p-8 rounded-xl shadow-lg border-2 border-r text-center">
+                    
+                    <!-- Contact Info -->
+                    <div class="space-y-4 mb-8">
+                        <p class="text-lg font-bold text-b">Get in Touch Directly</p>
+
+                        <!-- WhatsApp Link (Updated number and themed icon/color) -->
+                        <a href="https://wa.me/919211674168?text=Hello%2C%20I%20saw%20your%20portfolio%20and%20I'd%20like%20to%20discuss%20a%20project." 
+                           target="_blank" 
+                           class="inline-flex items-center justify-center w-full py-3 rounded-full bg-n text-c font-semibold transition hover:bg-b shadow-md hover:shadow-lg">
+                            <!-- Message Icon (replacing WhatsApp SVG) -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square mr-3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            Connect via WhatsApp
+                        </a>
+
+                        <!-- Email Link -->
+                        <p class="flex items-center justify-center pt-2 text-sm text-b/80">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail text-n mr-2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.9 5.9c-.3.2-.6.3-.9.3H11c-.3 0-.6-.1-.9-.3L2 7"/></svg>
+                            <a href="mailto:riya.tiwari.sm@example.com" class="hover:text-n">riya.tiwari.sm@example.com</a>
+                        </p>
+                    </div>
+
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-p py-6 border-t border-r">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-n">
+            &copy; 2024 Riya Tiwari. Social Media Manager.
+        </div>
+    </footer>
+
+    <!-- =================================================== -->
+    <!-- SINGLE GENERIC MODAL PLACEHOLDER -->
+    <!-- =================================================== -->
+    <div id="genericModal" class="modal" onclick="if(event.target.id === 'genericModal') closeModal()">
+        <div class="modal-content" role="document">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modalTitle" class="text-2xl font-bold text-b"></h3>
+                <button class="text-b hover:text-n" onclick="closeModal()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <p class="text-n text-sm mb-4" id="modalSubtitle"></p>
+            <div id="modalBody" class="grid sm:grid-cols-2 gap-4">
+                <!-- Dynamic content slots injected here -->
+            </div>
+            <p class="mt-6 text-xs text-gray-500 text-center">
+                This area shows dynamic content/file slots relevant to the section you clicked.
+            </p>
+        </div>
+    </div>
+
+
+    <script>
+        // ===================================================
+        // JAVASCRIPT FOR DYNAMIC MODALS AND ANIMATION
+        // ===================================================
+        
+        const modal = document.getElementById('genericModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSubtitle = document.getElementById('modalSubtitle');
+        const modalBody = document.getElementById('modalBody');
+
+        function generateContent(type) {
+            let title = '';
+            let subtitle = '';
+            let contentHtml = '';
+            let gridCols = 'sm:grid-cols-2';
+
+            switch (type) {
+                case 'resume':
+                    title = 'Resume & CV Download';
+                    subtitle = 'Quick access to my professional PDF.';
+                    contentHtml = `<div class="placeholder !h-32 flex-col">PDF Preview / Download Link</div><div class="placeholder !h-32 flex-col">LinkedIn QR Code</div>`;
+                    gridCols = 'sm:grid-cols-2';
+                    break;
+                case 'gallery':
+                    title = 'Hero Gallery Uploads';
+                    subtitle = 'A selection of aesthetic photos and moodboards.';
+                    contentHtml = `<div class="placeholder">Personal Shot</div><div class="placeholder">Professional Shot</div><div class="placeholder">Moodboard 1</div><div class="placeholder">Visual Inspiration</div>`;
+                    gridCols = 'sm:grid-cols-2';
+                    break;
+                case 'analytics':
+                    title = 'Analytics Proof & Results';
+                    subtitle = 'Screenshots of Meta Ads performance and organic growth charts.';
+                    contentHtml = `<div class="placeholder">ROAS Dashboard</div><div class="placeholder">Engagement Chart</div><div class="placeholder">Growth Metrics</div>`;
+                    gridCols = 'sm:grid-cols-3';
+                    break;
+                case 'content_samples':
+                    title = 'Content Samples Showcase';
+                    subtitle = 'Examples of carousels, reel covers, and static designs.';
+                    contentHtml = `<div class="placeholder">Carousel Sample</div><div class="placeholder">Reel Cover Design</div><div class="placeholder">Static Post Design</div><div class="placeholder">Story Template</div>`;
+                    gridCols = 'sm:grid-cols-2';
+                    break;
+                case 'management_case':
+                case 'ads_proof':
+                    title = type.includes('management') ? 'Management Case Study' : 'Ads Performance Metrics';
+                    subtitle = `Detailed breakdown for a ${type.includes('management') ? 'client success story.' : 'recent high-ROAS campaign.'}`;
+                    contentHtml = `<div class="placeholder !h-40">Client Brief Summary</div><div class="placeholder !h-40">Before & After Data</div>`;
+                    gridCols = 'sm:grid-cols-2';
+                    break;
+                case 'brand_lipka':
+                    // Note: Manually setting the title for "LIPKA HOMES" since the display text was updated
+                    title = 'Work for: LIPKA HOMES';
+                    subtitle = 'A showcase of content and strategy deliverables for this client.';
+                    contentHtml = `<div class="placeholder">Post Set</div><div class="placeholder">Reel Concept</div><div class="placeholder">Ad Creative</div><div class="placeholder">Strategy Doc</div>`;
+                    gridCols = 'sm:grid-cols-2';
+                    break;
+                case 'brand_revo':
+                case 'brand_faura':
+                case 'brand_cvis':
+                    title = `Work for: ${type.split('_')[1].toUpperCase()}`;
+                    subtitle = 'A showcase of content and strategy deliverables for this client.';
+                    contentHtml = `<div class="placeholder">Post Set</div><div class="placeholder">Reel Concept</div><div class="placeholder">Ad Creative</div><div class="placeholder">Strategy Doc</div>`;
+                    gridCols = 'sm:grid-cols-2';
+                    break;
+                case 'testimonials':
+                    title = 'Client Testimonials & Feedback';
+                    subtitle = 'Screenshots of messages and reviews from past collaborations.';
+                    contentHtml = `<div class="placeholder !h-16">Screenshot 1</div><div class="placeholder !h-16">Screenshot 2</div><div class="placeholder !h-16">Screenshot 3</div><div class="placeholder !h-16">Screenshot 4</div>`;
+                    gridCols = 'sm:grid-cols-2 lg:grid-cols-4';
+                    break;
+                case 'kit':
+                    title = 'Branding Kit Uploads';
+                    subtitle = 'Secure area for client access to brand assets.';
+                    contentHtml = `<div class="placeholder">Logo Files</div><div class="placeholder">Color Palette Guide</div><div class="placeholder">Typography Specs</div><div class="placeholder">Social Links</div>`;
+                    gridCols = 'sm:grid-cols-2';
+                    break;
+                default:
+                    title = 'Information Placeholder';
+                    subtitle = 'This is a general popup.';
+                    contentHtml = `<div class="placeholder !h-48">Placeholder Content Area</div>`;
+                    gridCols = 'sm:grid-cols-1';
+            }
+
+            return { title, subtitle, contentHtml, gridCols };
+        }
+
+        // Open dynamic modal
+        function openDynamicModal(element) {
+            const type = element.getAttribute('data-modal-type');
+            const data = generateContent(type);
+
+            modalTitle.textContent = data.title;
+            modalSubtitle.textContent = data.subtitle;
+            modalBody.innerHTML = data.contentHtml;
+            
+            // Apply dynamic grid columns
+            modalBody.className = `grid gap-4 ${data.gridCols}`;
+            
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal
+        function closeModal() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Intersection Observer for fade animation
+        document.addEventListener("DOMContentLoaded", function() {
+            const sections = document.querySelectorAll('.fade');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
